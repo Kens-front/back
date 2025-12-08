@@ -1,0 +1,28 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: true },
+  css: ['./css/default.css'],
+  modules: [
+    '@nuxt/image',
+    '@hypernym/nuxt-gsap',
+    'nuxt-quasar-ui',
+    'nuxt-monaco-editor',
+    'nuxt-swiper',
+    '@pinia/nuxt'
+  ],
+  gsap: {
+    extraPlugins: {
+      scrollTrigger: true
+    }
+  },
+ 
+  monacoEditor: {
+    // These are default values:
+    locale: 'en',
+    componentName: {
+      codeEditor: 'MonacoEditor',
+      diffEditor: 'MonacoDiffEditor'
+    }
+  }
+})

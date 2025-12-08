@@ -1,0 +1,56 @@
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: .5208333333vw;
+  font-family: sans-serif;
+  color: rgb(254, 233, 206);
+  scroll-behavior: smooth;
+}
+
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
+}
+
+.fade-enter-to, .fade-leave-from {
+  opacity: 1;
+}
+
+.fade-enter-active, .fade-leave-active {
+  transition: .2s ease-in;
+}
+
+
+@media screen and (max-width: 768px) {
+  html {
+    font-size: .6208333333vmax;
+  }
+}
+
+
+/* Глобально */
+.q-field--labeled .q-field__label {
+  color: white !important;
+}
+
+.q-menu .q-item__label {
+  color: #222 !important;
+}
+
+.q-field__native {
+  color: aliceblue;
+}
+
+.q-field--standard .q-field__control:before{
+  border-color: white !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
