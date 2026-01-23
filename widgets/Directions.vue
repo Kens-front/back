@@ -3,20 +3,21 @@
         <h3 class="title" ref="title">Чему учим?</h3>
         <div class="content" >
             <span class="directions_label">Frontend</span>
-
-            <Frontend :items="contents" :text="frontTitle"/>
+            <div class="back"></div>
+            <Frontend :items="frontendSkills" :achievments="frontendAchievments" title="Frontend-разработка" :text="frontTitle"/>
         </div>
 
         <div class="content" >
             <span class="directions_label">Backend</span>
+            <div class="back"></div>
 
-
-            <Frontend :items="contentsBack" :text="backTitle"/>
+            <Frontend :items="contentsBack" :achievments="backendAchievments" title="Backend-разработка" :text="backTitle"/>
         </div>
 
         <div class="content" >
             <span class="directions_label">Web-Architecure</span>
-            <Frontend :items="contentsArch" :text="archTitle"/>
+            <div class="back"></div>
+            <Frontend :items="contentsArch" :achievments="architectureAchievments" title="Системная архитектура" :text="archTitle"/>
  
         </div>
     </section>
@@ -29,34 +30,133 @@ import { nextTick, onMounted, ref } from 'vue';
 import Backend from '~/components/Directions/Backend.vue';
 import Frontend from '~/components/Directions/Frontend.vue';
 import { backTitle, frontTitle, archTitle } from '~/constnats/directionts';
-
+import Vue from '../public/assets/vue.png'
+import React from '../../public/assets/react.png'
+import TS from '../public/assets/ts.png'
+import JS from '../public/assets/js.png'
  
 // Регистрируем плагин
 gsap.registerPlugin(ScrollTrigger)
 
 const title = ref(null)
 
-const contents = ref([
-    {title: 'vue', image: 'Vue'},
-    {title: 'react', image: 'React'},
-    {title: 'ts', image: 'TS'},
-    {title: 'js', image: 'JS'},
-    {title: 'fsd', image: 'FSD'},
+const frontendSkills = ref([
+    {title: 'Vue', description: 'Лёгкий старт и быстрая разработка', label: 'Подходит новичкам', class: 'devicon-vuejs-plain'},
+    {title: 'React',  description: '', label: 'Фаворит на рынке', class: 'devicon-react-original colored' },
+    {title: 'Typescript',  description: 'Контроль типо = меньше багов', label: 'Must-have в 2026', class: 'devicon-typescript-plain colored' },
+    {title: 'Javascript',  description: 'Основа всего фронтенда', label: 'Это база', class:  'devicon-javascript-plain colored',  },
+ 
+])
+
+const frontendAchievments = ref([
+    {title: 'Верстать современные интерфейсы',   label: 'Практика', class: 'devicon-vuejs-plain'},
+    {title: 'Работать с состоянием и API', label: 'Поддержка', class: 'devicon-react-original colored' },
+    {title: 'Писать чистый код', label: 'Конкурентность', class: 'devicon-typescript-plain colored' },
+    {title: 'Создавать мощный аккаунт в GIT',  label: 'Актуально в 2026', class:  'devicon-javascript-plain colored',  },
+ 
 ])
 
 const contentsBack = ref([
-    {title: 'Nest.Js', image: 'Vue'},
-    {title: 'Express', image: 'React'},
-    {title: 'SQL', image: 'TS'},
-    {title: 'ORM', image: 'JS'},
+    {
+        title: 'Node.js',
+        description: 'Высокая скорость и масштабируемость',
+        label: 'Де-факто стандарт',
+        class: 'devicon-nodejs-plain colored'
+    },
+    {
+        title: 'NestJS',
+        description: 'Архитектура и порядок из коробки',
+        label: 'Выбор для продакшена',
+        class: 'devicon-nestjs-plain colored'
+    },
+    {
+        title: 'Python',
+        description: 'Быстрая разработка и аналитика',
+        label: 'Любимчик data-команд',
+        class: 'devicon-python-plain colored'
+    },
+    {
+        title: 'FastAPI',
+        description: 'Асинхронность и высокая производительность',
+        label: 'Тренд 2026',
+        class: 'devicon-fastapi-plain colored'
+    },
 ])
 
 
+const backendAchievments = ref([
+    {
+        title: 'Проектировать и писать API',
+        label: 'Основа бэкенда',
+        class: 'devicon-nodejs-plain colored'
+    },
+    {
+        title: 'Реализовывать бизнес-логику',
+        label: 'Ценность продукта',
+        class: 'devicon-nestjs-plain colored'
+    },
+    {
+        title: 'Обеспечивать безопасность и авторизацию',
+        label: 'Обязательный навык',
+        class: 'devicon-lock-plain'
+    },
+    {
+        title: 'Готовить сервис к продакшену',
+        label: 'Реальный мир',
+        class: 'devicon-docker-plain colored'
+    }
+])
+
 const contentsArch = ref([
-    {title: 'FSD', image: 'Vue'},
-    {title: 'CQRS', image: 'React'},
-    {title: 'GRAPHQl', image: 'TS'},
-    {title: 'Event-Driven', image: 'JS'},
+ 
+    {
+        title: 'MVVM',
+        description: 'Удобная работа с состоянием и UI',
+        label: 'Популярен во фронтенде',
+        class: 'devicon-bazel-plain colored'
+    },
+ 
+    {
+        title: 'CQRS',
+        description: 'Разделение команд и запросов',
+        label: 'Для сложной бизнес-логики',
+        class: 'devicon-ionic-original colored'
+    },
+    {
+        title: 'FSD',
+        description: 'Feature-Sliced подход к структуре фронтенда',
+        label: 'Стандарт современного UI',
+        class: 'devicon-detaspace-line colored'
+    },
+    {
+        title: 'Microservices',
+        description: 'Независимые сервисы и масштабирование',
+        label: 'Enterprise-уровень',
+        class: 'devicon-cloudflare-plain colored'
+    }, 
+])
+
+const architectureAchievments = ref([
+    {
+        title: 'Выбирать архитектуру под задачу',
+        label: 'Инженерное мышление',
+        class: 'devicon-architecture-line'
+    },
+    {
+        title: 'Разделять ответственность в коде',
+        label: 'Поддерживаемость',
+        class: 'devicon-architecture-line'
+    },
+    {
+        title: 'Структурировать фронтенд по FSD',
+        label: 'Современный стандарт',
+        class: 'devicon-architecture-line'
+    },
+    {
+        title: 'Масштабировать приложение без переписывания',
+        label: 'Взгляд в будущее',
+        class: 'devicon-architecture-line'
+    }
 ])
 onMounted(async () => {
     await nextTick();
@@ -75,7 +175,7 @@ onMounted(async () => {
     });
 
 
-    const isDesktop = window.screen.width >= 1024;
+    const isDesktop = window.screen.width > 1024;
     // Анимация каждого блока content
     contents.forEach((content, index) => {
         tl.fromTo(
@@ -86,11 +186,10 @@ onMounted(async () => {
                 ease: 'power1.inOut',
             },
             {
-                x: index * (isDesktop? 80:0), // Конечная позиция (в центре)
+                x: index * (isDesktop? 40:0), // Конечная позиция (в центре)
                 opacity: 1, // Полная видимость
                 duration: 1, // Длительность анимации для каждого блока
                 delay: index * 0.5, // Задержка для последовательного появления
-                paddingRight: (index + 1) * (isDesktop? 120:0),
             },
             index * 0.5 // Смещение во времени для последовательной анимации
         ).to(content.querySelectorAll('.card-inner'), {rotateY: '180deg'}, '-=0.5');
@@ -104,25 +203,33 @@ onMounted(async () => {
 .directions {
     position: relative;
     height: 100%;
-    padding-left: 80px;
-
+    padding-left: 40px;
     @media screen and (max-width: 1024px) {
         padding-left: 0;
     }
  
 }
 
+.back {
+    background-size: contain;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    filter: blur(1px);
+    background: url('../public/assets/noise.png');
+}
+
 .content {
     position: absolute;
     display: grid;
-    grid-template-columns: 10% 1fr;
+    grid-template-columns: 6% 84%;
     height: 100%;
     width: 100%;
     background-color: #F9FAFC;
     border-left: 1px solid #E2E8F0;
     border-bottom: 1px solid #E2E8F0;
     box-shadow: 2px 1px 34px #2D1B4A;
-
+ 
     @media screen and (max-width: 1024px) {
         grid-template-columns: 1fr;
         grid-template-rows: max-content 1fr;

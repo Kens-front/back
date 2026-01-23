@@ -68,6 +68,32 @@ onMounted(() => {
 		height: 100vh;
 		min-width: 100vw;
 		background-color: inherit;
+
+		&:before{
+			content:"";
+			position:absolute;
+			inset:-20%;
+			background:
+				radial-gradient(
+				circle at 20% 30%,
+				rgba(64, 224, 192, 0.24),   /* мятный */
+				transparent 30%
+				),
+				radial-gradient(
+				circle at 70% 20%,
+				rgba(138, 102, 255, 0.20), /* фиолетовый */
+				transparent 28%
+				),
+				radial-gradient(
+				circle at 60% 80%,
+				rgba(64, 224, 192, 0.32),
+				transparent 34%
+				);
+			filter: blur(18px);
+			opacity: 0.9;
+			pointer-events: none;
+			animation: aura-color 2s ease-in-out infinite;
+		}
 	}
 
 	.subtitle {
@@ -141,6 +167,10 @@ onMounted(() => {
 		rotate: 322deg;
 		opacity: 0.1;
 		animation: diagonal-move 20s linear infinite;
+
+		span {
+			text-shadow: 0 0 80px rgb(64 224 192);
+		}
 	}
 
 
@@ -152,4 +182,14 @@ onMounted(() => {
 			transform: translate(-200%, 100%); /* Конец: левый нижний; настройте % под размер контейнера и текст */
 		}
 	}
+
+
+	@keyframes aura-color {
+  0%, 100% {
+    filter: blur(18px) hue-rotate(0deg);
+  }
+  50% {
+    filter: blur(18px) hue-rotate(25deg);
+  }
+}
 </style>

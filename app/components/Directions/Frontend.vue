@@ -1,123 +1,127 @@
 <template>
     <div class="direction_items">
-        <p class="title">{{ text }}</p>
-        <div v-for="card in items" :key="card.title" class="direction__card">  
-            <span>{{ card.title }}</span>
-            <div class="image" :style="getBackgroundImage(card.image)"> </div>
+        <div>
+            <div class="top-text">
+                <h3 class="title">{{ title }}</h3>
+                <p>{{ text }}</p>
+            </div>
+
+            <div class="back">
+           
+            </div>
+        </div>
+ 
+        <div class="main-tab">
+            <div class="tabs-cards">
+                <DirectionCard v-for="value in items" :item="value"/>
+            </div>
+
+            <div class="secondary-tab">
+                <h3>Ты сможешь</h3>
+                <div class="tabs-cards">
+    
+                    <DirectionCard v-for="value in achievments" :item="value"/>
+                </div> 
+            </div>
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
 import DirectionCard from './DirectionCard.vue'
-import Vue from '../../../public/assets/vue.png'
-import React from '../../../public/assets/react.png'
-import TS from '../../../public/assets/ts.png'
-import JS from '../../../public/assets/js.png'
-import FSD from '../../../public/assets/fsd.svg'
+ 
 interface IProps {
-    items: {title: string, image: string}[]
+    items: {title: string}[]
+    achievments: {title: string}[]
     text: string
+    title: string
 }
 defineProps<IProps>();
  
-const IMAGES: Record<string, string> = {
-    React,
-    Vue,
-    TS,
-    JS,
-    FSD,
-};
 
-const contents = ref([
-    {title: 'vue', image: 'Vue'},
-    {title: 'react', image: 'React'},
-    {title: 'ts', image: 'TS'},
-    {title: 'js', image: 'JS'},
-    {title: 'fsd', image: 'FSD'},
-])
  
- function getBackgroundImage(image: string) {
-    return {
-        backgroundImage: `url(${IMAGES[image]})`
-    }
- }
+ 
 </script>
 
 <style lang="scss" scoped>
 .direction_items {
+    position: relative;
     display: grid;
-    align-items: center;
-    max-width: 60%;
-    margin-left: auto;
-    width: 100%;
-    padding-top: 2rem;
-
-    & .title {
-        font-size: 2.2rem;
-
-        @media screen and (max-width: 1024px) {
-            font-size: 3.2rem;
-        }
-    }
-
-    & span {
-        display: inline-flex;
-        align-items: center;
-        height: max-content;
-        color: #2D1B4A;
-        font-size: 3rem;
-        font-weight: 700;
-
-        &:before {
-            content: '';
-            display: block;
-
-            width: 1rem;
-            height: 1rem;
-            margin-right: 1rem;
-            background-color: #ffb261;
-            border-radius: 50%;
-        }
-    
-    }
+    grid-template-rows: max-content 1fr;
+    padding-top: 5rem;
 
     @media screen and (max-width: 1024px) {
-        padding: 0 1rem;
-        max-width: 100%;
+        padding: 2rem 5rem 0;
     }
 }
 
-.image {
-    width: 100%;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-
-.item {
-    width: 100%;
+.top-text {
     display: grid;
-    grid-template-columns: 1fr;
-    grid-auto-rows: max-content;
-    text-align: center;
-    align-items: center;
-    justify-content: center;
- 
+    row-gap: 3rem;
+    grid-template-columns: 40%;
+
+    @media screen and (max-width: 768px) {
+        grid-template-columns: 100%;
+    }
 }
 
 .title {
-    color: #2D1B4A;
+    font-size: 5rem;
+    font-weight: 700;
 }
 
-.direction__card {
+.main-tab {
     display: grid;
-    grid-template-columns: max-content 40rem;
-    justify-content: space-between;
-    height: 100%;
-    padding: 1rem 0;
-    border-top: 1px solid #E2E8F0;
-    border-bottom: 1px solid #E2E8F0;
+    grid-template-rows: 1fr 1fr;
+    row-gap: 2rem;
+    background: linear-gradient(180deg, #f4f4f1 0%, #eeeeea 100%);
+    border-radius: 2rem 2rem 0 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    padding: 4rem;
 
+    @media screen and (max-width: 768px) {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+        gap: 3rem;
+    }
 }
+ 
+ .tabs-cards {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 100%;
+    gap: 3rem;
+    height: 100%;
+
+    &:after {
+        content: "";
+        position: absolute;
+        bottom: 1.4rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 102%;
+        height: 2.8rem;
+        background: rgb(45, 27, 74);
+        filter: blur(3rem);
+        border-radius: 50%;
+        z-index: 1;
+    }
+
+    @media screen and (max-width: 768px) {
+        grid-template-columns: 1fr;
+        grid-template-rows: unset;
+        gap: 3rem;
+    }
+ }
+
+ .secondary-tab {
+    display: grid;
+    grid-template-rows: max-content 1fr;
+    row-gap: 2rem;
+
+    @media screen and (max-width: 768px) {
+        display: none;        
+    }
+ }
 </style>

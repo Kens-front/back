@@ -1,8 +1,16 @@
 <template>
     <section class="code-palette">
         <div class="flap">
-            <div class="left"></div>
-            <div class="right"></div>
+            <div class="left">
+                <div class="left_image">
+                    <span>СОЗД</span>
+                </div>
+            </div>
+            <div class="right">
+                <div class="right_image">
+                    <span>АВАЙ</span>
+                </div>
+            </div>
         </div>
 
         <MonacoEditor v-model="text" lang="typescript" :options="editorOptions" />
@@ -23,7 +31,14 @@ const editorOptions = ref({
   theme: 'vs-dark',           // Темная тема
   automaticLayout: true,      // Автоматическая подстройка размера
   fontSize: 18,               // Размер шрифта
-  scrollBeyondLastLine: false // Отключение скролла за последней строкой
+  scrollBeyondLastLine: false, // Отключение скролла за последней строкой
+  scrollbar: {
+    alwaysConsumeMouseWheel: false,
+  },
+  minimap: {
+    enabled: false,
+  },
+  wordWrap: 'on',
 })
 onMounted(async () => {
     const isDesktop = window.screen.width > 1024;
@@ -68,14 +83,23 @@ watch(number, (newVal) => {
 .code-palette {
     position: relative;
     display: grid;
+    background: url('../public/assets/noise.png');
     &::after {
+        display: none;
         content: '';
-        position: absolute;
+        position: static;
         top: 0;
         left: 0;
         width: 100%;
         height: 100%;
         display: block;
+    }
+
+    @media screen and (max-width:1024px) {
+        &:after {
+            position: absolute;
+            display: block;
+        }
     }
 }
 
@@ -87,12 +111,44 @@ watch(number, (newVal) => {
     grid-template-columns: 1fr 1fr;
     width: 100%;
     height: 100%;
-    background-color: #161628;
+    background-color: #E2E8F0;
+    color: #2D1B4A;
 }
 
 .left, .right {
+    overflow: hidden;
     position: relative;
     background-color: #f9fafc;
     z-index: 10;
+}
+
+.left_image {
+    justify-content: end;
+}
+
+.right_image {
+    
+}
+
+.left_image, .right_image {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    font-size: 25rem;
+    background: url('../public/assets/noise.png');
+    
+    @media screen and (max-width: 1024px) {
+        font-size: 16rem;
+    }
+
+    @media screen and (max-width: 500px) {
+        font-size: 11rem;
+    }
+
+    & span {
+        animation: float 4s ease-in-out infinite;
+    }
+ 
 }
 </style>

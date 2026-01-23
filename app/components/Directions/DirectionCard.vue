@@ -1,88 +1,143 @@
 <template>
     <div class="card">
-        <div class="card-inner">
-            <div class="card-front">
-                Передняя сторона
+        <div class="top">
+            <div>
+                <i :class="item.class"></i>
             </div>
-            <div class="card-back">
-                <span>{{ title }}</span>
-                <div class="image" :style="backgroundImage"> </div>
-            </div>
+            <span class="title">{{ item.title  }}</span>
         </div>
+ 
+        <div class="description">
+            {{ item?.description }}
+        </div>
+
+
+        <div class="chip">
+            {{ item.label }}
+        </div>
+ 
     </div>
 </template>
 
 <script setup lang="ts">
-import Vue from '../../../public/assets/vue.png'
-import React from '../../../public/assets/react.png'
-import TS from '../../../public/assets/ts.png'
-import JS from '../../../public/assets/js.png'
-import FSD from '../../../public/assets/fsd.svg'
-import gsap from 'gsap'
-interface IProps {
-    title: string
-    image: string
-}
+ interface IProps {
+    item: any
+ }
 
-const {title, image} = defineProps<IProps>();
-const IMAGES: Record<string, string> = {
-    Vue,
-    React,
-    TS,
-    JS,
-    FSD
-};
-const backgroundImage = computed(() => ({backgroundImage: `url(${ IMAGES[image]})`}))
+ defineProps<IProps>()
 </script>
 <style lang="scss" scoped>
-    .card {
-        height: 100%;
-        perspective: 1000px; /* Создаёт 3D-перспективу */
-    }
+.chip {
+    position: relative;
+    z-index: 10;
+}
+.card {
+    position: relative;
+    padding: 2rem;
+    overflow: hidden;
+    border-radius: 2rem;
+    display: grid;
+    grid-template-rows: max-content max-content 1fr;
+    align-items: self-end;
 
-    .card-inner {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        text-align: center;
-        transition: transform 0.6s; /* Плавный поворот */
-        transform-style: preserve-3d; /* Сохранение 3D-пространства */
-    }
-
-    .card:hover .card-inner {
-        transform: rotateY(180deg); /* Поворот по оси X на 180 градусов при наведении */
-    }
-
-    .card-front, .card-back {
+    &:before {
         position: absolute;
+        right: 0;
+        z-index: 10;
         width: 100%;
         height: 100%;
-        backface-visibility: hidden; /* Скрывает обратную сторону */
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 20px;
-        font-weight: bold;
+        content: '';
+        display: block;
+        background: linear-gradient(to left, rgb(245 246 248 / 25%), rgba(245, 246, 248, 0));
     }
 
-    .card-front {
-        color: white;
-        background-color: #fde1c9;
-    }
-
-    .card-back {
-        display: grid;
-        grid-template-columns: 1fr;
-        grid-template-rows: max-content 1fr;
-        color: white;
-        transform: rotateY(180deg); /* Обратная сторона изначально повернута по X */
-        
-    }
-
-    .image {
+    &:after {
+        position: absolute;
+        z-index: 2;
+        right: 0;
+        width: 100%;
         height: 100%;
-        background-size: contain;
-        background-repeat: no-repeat;
+        content: '';
+        display: block;
+        background: url('../../../public/assets/sky.png') no-repeat center/cover;
     }
+}
+
+.top {
+    position: relative;
+    z-index: 12;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    font-size: 5rem;
+    gap: 2rem;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 100%;
+
+    @media screen and (max-width: 768px) {
+        font-size: 5rem;
+    }
+}
+
+.description {
+    font-size: 2.4rem;
+    position: relative;
+    z-index: 12;
+
+    @media screen and (max-width: 768px) {
+        font-size: 3.4rem;
+        max-width: 50%;
+    }
+}
+
+.chip {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+
+  padding: 6px 14px;
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  color: #1f6b5a;
+
+  background: linear-gradient(
+    120deg,
+    rgba(160, 230, 210, 0.75),
+    rgba(200, 240, 230, 0.75),
+    rgba(170, 220, 235, 0.75)
+  );
+
+  background-size: 200% 200%;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  animation: chipGradient 8s ease-in-out infinite;
+
+  @media screen and (max-width: 768px) {
+        left: unset;
+        right: 0;
+    }
+}
+
+@keyframes chipGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
 </style>
 

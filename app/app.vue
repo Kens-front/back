@@ -1,12 +1,14 @@
 <template>
 	<div class="landing">
+		<TheHeader :class="{ hide: hideHeader }"/>
 		<!-- десктопная версия -->
 		<aside class="aside" ref="aside">
 			<a class="item">MentMind</a>
 			<AsideItem v-for="item in items" :key="item.text" :text="item.text" :href="item.href" :hovered-text="item.hoveredText"/>
 			<a class="button" href="#form"><span>Связаться</span></a>
 		</aside>
-		<div id="intro" class="horizontal-container" ref="horizontalContainer">
+		
+		<div id="intro" class="horizontal-container intro" ref="horizontalContainer">
 			<div class="sections-container" ref="sectionsContainer">
 				<section class="section hero pin">
 					<Promo v-if="isLoaded"/>
@@ -27,6 +29,9 @@
 		</section>
 		<section id="learn" class="section overlap vertical">
 			<Directions/>
+		</section>
+		<section id="tarifs" class="section overlap vertical">
+			<Tarifs/>
 		</section>
 		<section class="section overlap vertical">
 			<CodePallete/>
@@ -53,13 +58,15 @@ import Form from '../widgets/Form.vue'
 import CodePallete from '../widgets/CodePallete.vue'
 import SliderOne from '../widgets/SliderOne.vue'
 import AsideItem from './components/AsideItem.vue';
-
+import Tarifs from '../widgets/Tarifs.vue'
+import TheHeader from './components/TheHeader.vue';
 import pattern from '../public/assets/паттерн.png'
 import pattern2 from '../public/assets/pattern2.png'
 import pattern3 from '../public/assets/pattern3.png'
 import pattern4 from '../public/assets/pattern4.png'
 import pattern5 from '../public/assets/pattern5.png'
 import { useProductStore } from './store';
+import { metrikaApi } from './features/api';
 // Регистрируем плагин
 gsap.registerPlugin(ScrollTrigger)
 
@@ -92,15 +99,41 @@ const items = [
 	{text: '5', hoveredText: 'старт', href: '#steps'},
 	{text: '6', hoveredText: 'связь', href: '#form'},
 ]
+
+const startY= ref(0)
+const lastY= ref(0)
+const hideHeader= ref(false)
+
+
+function onTouchStart(e) {
+    startY.value = e.touches[0].clientY;
+    lastY.value = startY.value;
+  }
+
+  function onTouchMove(e) {
+    const currentY = e.touches[0].clientY;
+    const delta = currentY - lastY.value;
+
+    if (Math.abs(delta) < 10) return;
+
+    hideHeader.value = delta < 0;
+    lastY.value = currentY;
+
+	console.log(delta)
+  }
+onBeforeMount(() => 	document.body.style.overflow = 'hidden')
 onMounted(() => {
+ 
 	isLoaded.value = true
 	const sections = gsap.utils.toArray('.sections-container .pin')
 	const overlaps = gsap.utils.toArray('.sections-container .overlap')
 	const oveformrlaps = document.querySelector('.section .form')
+	const header = document.querySelector('header')
 	const container = horizontalContainer.value
 
 	gsap.to(aside.value, {x: 0, delay: 4});
 	gsap.fromTo('body', {overflow: 'hidden'}, {overflow: 'visible', delay: 4})
+	gsap.fromTo(header, {translateY: '-100%'}, {translateY: '0%', delay: 4})
 	// Горизонтальная анимация для первых трех секций
 	gsap.to(sections, {
 		x: () => -(container.scrollWidth - window.innerWidth),
@@ -127,6 +160,17 @@ onMounted(() => {
 			scrub: 1,
 		},
 	})
+
+	const sessionId = localStorage.getItem('sessionId')
+
+	if (sessionId) {
+		return
+	}
+
+	metrikaApi.create({event: 'pageView'}).then(data => {
+		localStorage.setItem('sessionId', data.id)
+	}).catch(e => console.log(e))
+ 
 })
 
 
@@ -141,6 +185,9 @@ useHead({
 		{ name: 'googlebot', content: 'index, follow' },
 		{ name: 'bingbot', content: 'index, follow' },
 		{ name: 'yandexbot', content: 'index, follow' },
+	],
+	link: [
+		{rel: 'stylesheet', href: 'devicon.min.css'}
 	]
 })
 </script>
@@ -247,5 +294,43 @@ useHead({
 	position: relative;
 	display: grid;
 	grid-template-columns: 100%;
+}
+
+.intro {
+	
+	&:before{
+			content:"";
+			position:absolute;
+			inset:-20%;
+			background:
+				radial-gradient(
+				circle at 20% 30%,
+				rgba(64, 224, 192, 0.24),   /* мятный */
+				transparent 30%
+				),
+				radial-gradient(
+				circle at 70% 20%,
+				rgba(138, 102, 255, 0.20), /* фиолетовый */
+				transparent 28%
+				),
+				radial-gradient(
+				circle at 60% 80%,
+				rgba(64, 224, 192, 0.32),
+				transparent 34%
+				);
+			filter: blur(18px);
+			opacity: 0.9;
+			pointer-events: none;
+			animation: aura-color 2s ease-in-out infinite;
+		}
+}
+
+@keyframes aura-color {
+  0%, 100% {
+    filter: blur(18px) hue-rotate(0deg);
+  }
+  50% {
+    filter: blur(18px) hue-rotate(25deg);
+  }
 }
 </style>

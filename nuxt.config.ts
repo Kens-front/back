@@ -2,7 +2,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ['./css/default.css'],
+  css: ['./css/default.css',     'devicon/devicon.min.css'],
   modules: [
     '@nuxt/image',
     '@hypernym/nuxt-gsap',

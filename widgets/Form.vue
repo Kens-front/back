@@ -3,12 +3,12 @@
         <div class="flap">
             <div class="left">
                 <div class="left_image">
-                    <span>MENTMIND</span>
+                    <span>MENT</span>
                 </div>
             </div>
             <div class="right">
                 <div class="right_image">
-                    <span>MENTMIND</span>
+                    <span>MIND</span>
                 </div>
             </div>
         </div>
@@ -19,13 +19,19 @@
             
             <transition>
                 <div v-if="status === 'pending'" class="inputs">
+                    <h3>Свяжемся с вами в течение рабочего дня</h3>
                     <q-input v-model="formData.name" label="Ваше имя" color="white"/>
                     <q-select v-model="formData.method" label="Предпочтительный способ связи" :options="options" behavior="menu"/>
                     <q-input v-model="formData.callbackMethod" :label="userMethod?.label" :placeholder="userMethod?.placeholder" color="white"/>
                     <q-input v-model="formData.text" label="Ваш комметарий" type="textarea" color="white"/>
                     <div class="checkbox">
-                        <q-checkbox v-model="formData.checkbox" id="checkbox"/>
-                        <label for="checkbox">Я согласен с условиями использования</label>
+                        <q-item tag="label" v-ripple>
+                            <q-checkbox v-model="formData.checkbox" checked-icon="task_alt"
+                            unchecked-icon="highlight_off"/>
+                            <q-item-section>
+                                <q-item-label>Я принимаю условия и даю согласие на обработку данных</q-item-label>
+                            </q-item-section>
+                        </q-item>
                     </div>
                     <button :disabled="!isDisabled" class="btn">Связаться</button>
                 </div>
@@ -46,24 +52,16 @@
                     </div>
                 </div>
             </transition>
-        </form>
 
-        <div class="footer">
-            <div class="footer-item">
-                <a href="">
-                    Политика конфиденциальности
-                </a>
-
-                <span>
-                    Менторский онлайн-центр Ментмайнд © 2024-2025
-                </span>
-            </div>
-
-            <div class="footer-item">
-                <span>ИП Пасечник Константин Константинович</span>
-                <span>ИНН 1231231231</span>
+            <div class="footer">
+            <div class="trust-line">🔒 Работаем официально и бережно относимся к вашим данным</div>
+            <div class="footer-divider"></div>
+            <div class="legal-line">
+                ИП Пасечник Константин Константинович · ИНН 1231231231 ·
+                <a href="#">Политика конфиденциальности</a>
             </div>
         </div>
+        </form>
     </div>
 </template>
 
@@ -75,6 +73,7 @@ import image from '../public/assets/4.png';
 import MentMind from '../public/assets/mentmind.png';
 import { QInput } from 'quasar';
 import { ref } from 'vue';
+import { metrikaApi } from '~/features/api';
 // Регистрируем плагин
 gsap.registerPlugin(ScrollTrigger)
 
@@ -114,6 +113,7 @@ const PLACEHOLDERS: Record<string, {label: string, placeholder: string}> = {
 const status = ref('pending')
 const userMethod = computed(() => PLACEHOLDERS[formData.method]);
 const isDisabled = computed(() => Object.values(formData).every(value => value));
+
 async function onSubmit() {
     try {
         const {name, method, callbackMethod, text} = formData;
@@ -126,10 +126,16 @@ async function onSubmit() {
         })
 
         const newRequest = await response.json();
+
+        status.value = 'success'
     } catch(e) {
+        status.value = 'error'
         console.log(e);
     }
 }
+
+
+ 
 onMounted( async () => {
 
     await nextTick();
@@ -155,6 +161,31 @@ onMounted( async () => {
     .to(right, {
         x: '100%',
     }, '<')
+
+
+    const observer = new IntersectionObserver(onSetMetrik, {
+        threshold: 0.8
+    })
+
+
+    if (section) {
+            observer.observe(section)
+    }
+
+
+    function onSetMetrik(entries: IntersectionObserverEntry []) {
+        if (entries[0]?.isIntersecting) {
+            const sessionId = localStorage.getItem('sessionId')
+            const dto = {
+                event: 'formView',
+                id: sessionId
+            }
+        
+            metrikaApi.create(dto).then(() => {
+                observer.unobserve(section!)
+            }) 
+        }
+    }
 })
 </script>
 
@@ -190,17 +221,11 @@ onMounted( async () => {
 }
 
 .left_image {
-    position: absolute;
-    top: 50%;
-    left: 30%;
-    transform: translateY(-50%);
+    justify-content: end;
 }
 
 .right_image {
-    position: absolute;
-    top: 50%;
-    right: 70%;
-    transform: translateY(-50%);
+    
 }
 
 .left_image, .right_image {
@@ -209,6 +234,7 @@ onMounted( async () => {
     width: 100%;
     height: 100%;
     font-size: 25rem;
+    background: url('../public/assets/noise.png');
 
     @media screen and (max-width: 1024px) {
         font-size: 16rem;
@@ -217,30 +243,64 @@ onMounted( async () => {
     @media screen and (max-width: 500px) {
         font-size: 11rem;
     }
+
+    & span {
+        animation: float 4s ease-in-out infinite;
+    }
  
 }
 .form {
     position: relative;
-    background: #2D1B4A;
+    background: linear-gradient(
+        31deg, #3b255fa8, #241437);
     display: grid;
     grid-template-columns: 0.5fr 1fr;
     max-width: 85%;
     margin: 2rem auto;
     width: 100%;
-    height: 90%;
+    height: 100%;
     padding: 2rem;
     gap: 2rem;
     color: #fff;
     box-shadow: 1px 1px 40px #2D1B4A;
     border-radius: 2rem;
+    box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 30px 80px rgba(0,0,0,0.45);
     @media screen and (max-width: 1024px) {
         grid-template-columns: 1fr;
+    }
+
+    @media screen and (max-width: 768px) {
+        padding: 4rem;
+        max-width: 95%;
+    }
+
+    &:after {
+        position: absolute;
+        z-index: 2;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        content: '';
+        display: block;
+        background: url('../public/assets/sky.png') no-repeat center/cover;
+        mix-blend-mode: multiply;
+    }
+
+    &:hover {
+
+        .image {
+            transform: perspective(1200px) rotateY(20deg);
+        }
     }
 }
 
 .image {
     background-size: contain;
     background-repeat: no-repeat;
+    transform: perspective(1200px) rotateY(0deg);
+    transition: .8s ease-in-out;
 
     @media screen and (max-width: 1024px) {
         display: none;
@@ -274,25 +334,16 @@ onMounted( async () => {
 
 .inputs {
     display: grid;
+    position: relative;
+    z-index: 5;
 }
 
 .footer {
+    grid-column: 2 span;
+    text-align: right;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    z-index: 1;
-    max-width: 90%;
-    width: 100%;
-    margin: 0 auto;
-
-    &-item {
-        display: grid;
-    }
-
-    @media screen and (max-width: 768px) {
-        flex-direction: column;
-        align-items: start;
-    }
+    flex-direction: column;
+    justify-content: end;
 }
 
 
@@ -302,5 +353,49 @@ onMounted( async () => {
 
 .description {
     font-size: 4rem;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 400;
+  opacity: 0.85;
+  margin-bottom: 24px;
+  line-height: 100%;
+
+  @media screen and (max-width: 768px) {
+    text-align: center;
+  }
+}
+
+.trust-line {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-top: 16px;
+}
+
+.footer-divider {
+  margin: 12px 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255,255,255,0.25),
+    transparent
+  );
+}
+
+.legal-line {
+  font-size: 11px;
+  opacity: 0.5;
+  line-height: 1.4;
+}
+
+.legal-line a {
+  text-decoration: underline;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 </style>

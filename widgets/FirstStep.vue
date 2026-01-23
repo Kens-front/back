@@ -110,6 +110,7 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .steps {
     position: relative;
+    background: url('../public/assets/noise.png');
 }
 
 .content {

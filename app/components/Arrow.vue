@@ -11,7 +11,7 @@
   // Никакой логики не нужно — всё делает CSS-анимация
   </script>
   
-  <style scoped>
+  <style lang="scss" scoped>
   .slide-hint {
     position: absolute;
     bottom: 50%;
@@ -21,6 +21,11 @@
     align-items: center;
     gap: 8px;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    z-index: 12;
+
+    @media screen and (max-width: 1024px){
+        bottom: 85%;
+    }
   }
   
   .slide-hint__text {

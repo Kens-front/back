@@ -47,6 +47,8 @@ const background = computed(() => IMAGES[image])
     background-size: cover;
     border-radius: 1.6rem;
     text-align: left;
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.18);
     transform: translateX(-50%);
 }
 
@@ -54,8 +56,13 @@ const background = computed(() => IMAGES[image])
     display: grid;
     row-gap: 1rem;
     background: #fff;
-    padding: 1rem;
+    padding: 2rem;
     border-radius: 1rem;
+    backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.85);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.6);
 }
 
 .description {
@@ -64,6 +71,7 @@ const background = computed(() => IMAGES[image])
 
 .title {
     font-size: 2rem;
+    font-weight: 700;
 }
 
 .wrap {
