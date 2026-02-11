@@ -40,7 +40,7 @@
 			<FirstStep/>
 		</section>
 
-		<section id="steps" class="section overlap vertical mobile">
+		<section id="steps2" class="section overlap vertical mobile">
 			<FirstStepMobile/>
 		</section>
 		<section id="form" class="section overlap vertical contacts_section">

@@ -12,32 +12,6 @@
  
             </div>
         </div>
-
-         <client-only>
-    <Swiper
-        :modules="[EffectCube, Pagination]"
-        :slides-per-view="1"
-        navigation
-        class="my-swiper"
-        :effect="'cube'"
-        loop
-    :grabCursor="true"
-    :cubeEffect="{
-      shadow: true,
-      slideShadows: true,
-      shadowOffset: 20,
-      shadowScale: 0.94,
-    }"
-    >
-      <SwiperSlide v-for="slide of enrollmentStages" :key="slide.title">
-        <Card
-            v-bind="slide"
-        />
-      </SwiperSlide>
-    </Swiper>
-
-    <Arrow/>
-  </client-only>
     </section>
 </template>
 
