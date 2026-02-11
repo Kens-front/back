@@ -2,7 +2,9 @@
     <div class="card" :style="{backgroundImage: `url(${background})`}">
         <div class="content">
             <h4 class="title">{{ title }}</h4>
-            <p class="description">{{ description }}</p>
+        </div>
+        <div class="content">
+            <p class="description" v-html="description"/>
         </div>
     </div>
 </template>
@@ -38,18 +40,28 @@ const background = computed(() => IMAGES[image])
     left: 50%;
     display: grid;
     align-items: end;
+    grid-template-rows: max-content 1fr;
     padding: 2rem;
     text-transform: uppercase;
+    background-position: bottom;
     text-align: center;
     width: 40rem;
     height: 100%;
     background: #fff;
     background-size: cover;
     border-radius: 1.6rem;
-    text-align: left;
+    text-align: center;
     box-shadow:
     0 10px 30px rgba(0,0,0,0.18);
     transform: translateX(-50%);
+
+    @media screen and (max-width:1024px) {
+        position: static;
+        transform: unset;
+        width: 90%;
+        background-position: center;
+        height: 150rem;
+    }
 }
 
 .content {
@@ -58,7 +70,7 @@ const background = computed(() => IMAGES[image])
     background: #fff;
     padding: 2rem;
     border-radius: 1rem;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(1px);
   background: rgba(255,255,255,0.85);
   border-radius: 16px;
   box-shadow:
@@ -67,11 +79,21 @@ const background = computed(() => IMAGES[image])
 
 .description {
     font-size: 1.6rem;
+    margin: 0;
+
+    @media screen and (max-width:500px) {
+        font-size: 2.6rem;
+    }   
 }
 
 .title {
     font-size: 2rem;
     font-weight: 700;
+    text-align: center;
+
+    @media screen and (max-width:500px) {
+        font-size: 3rem;
+    }   
 }
 
 .wrap {

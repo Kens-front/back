@@ -39,6 +39,10 @@
 		<section id="steps" class="section overlap vertical desktop">
 			<FirstStep/>
 		</section>
+
+		<section id="steps" class="section overlap vertical mobile">
+			<FirstStepMobile/>
+		</section>
 		<section id="form" class="section overlap vertical contacts_section">
 			<Form/>
 		</section>
@@ -54,6 +58,7 @@ import Second from '../widgets/Second.vue'
 import About from '../widgets/About.vue'
 import Directions from '../widgets/Directions.vue'
 import FirstStep from '../widgets/FirstStep.vue'
+import FirstStepMobile from '../widgets/FirstStepMobile.vue'
 import Form from '../widgets/Form.vue'
 import CodePallete from '../widgets/CodePallete.vue'
 import SliderOne from '../widgets/SliderOne.vue'
@@ -287,6 +292,16 @@ useHead({
 .desktop {
 	@media screen and (max-width: 1024px) {
 		display: none;
+	}
+}
+
+.mobile {
+	display: none;
+
+	@media screen and (max-width: 1024px) {
+		display: grid;
+		grid-template-columns: 100%;
+		grid-template-rows: 100%;
 	}
 }
 

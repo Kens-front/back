@@ -12,6 +12,32 @@
  
             </div>
         </div>
+
+         <client-only>
+    <Swiper
+        :modules="[EffectCube, Pagination]"
+        :slides-per-view="1"
+        navigation
+        class="my-swiper"
+        :effect="'cube'"
+        loop
+    :grabCursor="true"
+    :cubeEffect="{
+      shadow: true,
+      slideShadows: true,
+      shadowOffset: 20,
+      shadowScale: 0.94,
+    }"
+    >
+      <SwiperSlide v-for="slide of enrollmentStages" :key="slide.title">
+        <Card
+            v-bind="slide"
+        />
+      </SwiperSlide>
+    </Swiper>
+
+    <Arrow/>
+  </client-only>
     </section>
 </template>
 
@@ -19,6 +45,13 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { nextTick, onMounted, ref } from 'vue';
+import { Swiper, SwiperSlide } from 'swiper/vue';
+import { EffectCube, Pagination } from 'swiper/modules'; 
+import Arrow from '~/components/Arrow.vue';
+import 'swiper/css';
+
+import 'swiper/css/effect-cube';
+import 'swiper/css/pagination';
  import Card from '../app/components/Card.vue';
 // Регистрируем плагин
 gsap.registerPlugin(ScrollTrigger)
@@ -30,22 +63,22 @@ const index = ref(0);
 const enrollmentStages = [
   {
     title: "Оставить заявку",
-    description: "Заполните короткую форму на сайте и мы обсудим все детали вашего обучения и запишем на пробное занятие",
+    description: "Заполните короткую форму и получите консультацию по обучению",
     image: 'image1',
   },
   {
     title: "Пробное занятие",
-    description: "Примите участие в бесплатном пробном уроке, чтобы познакомиться с форматом обучения, преподавателем и оценить, подходит ли вам наш центр.",
+    description: "Пройдите <strong> бесплатное пробное занятие</strong> и оцените наш подход к обучению",
     image: 'image2',
   },
   {
     title: "Обсуждение цели",
-    description: "На индивидуальной консультации мы вместе определим вашу учебную цель, сроки и разработаем индивидуальный план обучения под ваши задачи.",
+    description: "Обсудите с ментором цели обучения и составьте персональный план",
     image: 'image3',
   },
   {
     title: "Приступить к обучению",
-    description: "Начните реализацию своей цели — регулярные занятия, практические задания и поддержка ментора помогут вам уверенно двигаться к результату.",
+    description: "<strong>Начинате обучение</strong>, выполняйте задания и двигайтесь к результату",
     image: 'image4',
   }
 ];
