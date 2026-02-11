@@ -91,6 +91,11 @@
         font-size: 3.4rem;
         max-width: 50%;
     }
+
+    @media screen and (max-width: 500px) {
+        font-size: 3.6vw;
+        max-width: 50%;
+    }
 }
 
 .chip {

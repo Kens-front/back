@@ -149,6 +149,10 @@ onMounted(async () => {
     @media screen and (max-width: 767px) {
         font-size: 16rem;
     }
+
+    @media screen and (max-width: 500px) {
+        font-size: 20vw;
+    }
 }
 
 .text {

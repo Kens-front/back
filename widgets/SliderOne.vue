@@ -10,7 +10,7 @@ import 'swiper/css/pagination';
  
 const props = defineProps(['slider', 'type'])
 
-
+const isDoom = ref(false)
 const THEMES_CSS = {
   light: 'light',
   darK: 'dark',
@@ -43,6 +43,23 @@ const THEMES_CSS = {
           <div class="slide">
             <h3 class="title">{{ slide.title }}</h3>
             <p class="description">{{ slide.description }}</p>
+          </div>
+        </div>
+      </SwiperSlide>
+
+      <SwiperSlide v-if="type === 'light'">
+        <div class="wrap" :class="type">
+          <div class="slide doom">
+            <h3 class="title">Научим запускать DOOM даже в кнопке</h3>
+
+            <div @click="isDoom = true" class="button">
+
+              <transition name="fade" mode="out-in">
+                <span v-if="!isDoom" :key="`${isDoom}`">Запустить DOOM</span>
+                <iframe v-else src="https://js-dos.com/games/doom.exe.html" width="1780" height="900" framemborder="0" scrolling="yes" allowfullscreen>
+                </iframe>
+              </transition>
+            </div>
           </div>
         </div>
       </SwiperSlide>
@@ -163,6 +180,30 @@ const THEMES_CSS = {
 .invert {
   & img {
     filter: invert(1);
+  }
+}
+
+.doom {
+  grid-template-columns: 1fr max-content;
+
+  @media screen and (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.button {
+  background: #2d1b4a;
+  color: #fff;
+  padding: 1rem 2rem;
+  border-radius: 2rem;
+
+  @media screen and (max-width: 768px) {
+    width: max-content;
+  }
+
+  iframe {
+    width: 100%;
+    height: 100%;
   }
 }
 </style>

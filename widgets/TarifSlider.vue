@@ -62,7 +62,7 @@ const THEMES_CSS = {
         }
 
         @media screen and (max-width:768px) {
-            width: 80vw;
+            width: 90vw;
         }
     }
 

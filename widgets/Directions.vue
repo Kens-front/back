@@ -171,7 +171,7 @@ onMounted(async () => {
             scrub: 1, // Анимация привязана к скроллу
             pin: true, // Закрепляем секцию
             anticipatePin: 1, // Улучшает поведение закрепления
-        },
+        }
     });
 
 
@@ -255,6 +255,10 @@ onMounted(async () => {
 
     @media screen and (max-width: 1024px) {
         font-size: 12rem;
+    }
+
+    @media screen and (max-width: 500px) {
+        font-size: 13vw;
     }
 }
 .directions_label {

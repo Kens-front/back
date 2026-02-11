@@ -135,6 +135,10 @@ onMounted(() => {
 		@media screen and (max-width: 500px) {
 			font-size: 12rem;
 		}
+
+		@media screen and (max-width: 400px) {
+			font-size: 10rem;
+		}
 	}
 
 	.video {
